@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign In / Sign Up - Hospital Management</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-cover bg-center min-h-screen flex flex-col items-center justify-center px-4"
+      style="background-image: url('h1.jpg');">
+
+  <!-- Main heading and subheading -->
+  <div class="text-center mb-10 bg-white/70 p-4 rounded-xl shadow-lg">
+    <h1 class="text-4xl font-bold text-blue-700 mb-2">
+      All-in-One Hospital Management
+    </h1>
+    <p class="text-gray-700 text-lg">
+      We are at your service
+    </p>
+  </div>
+
+  <!-- Sign in / Sign up card -->
+  <div class="bg-white/80 backdrop-blur-sm shadow-xl rounded-2xl max-w-md w-full p-8">
+    <!-- Heading -->
+    <h2 id="form-heading" class="text-3xl font-bold text-blue-700 mb-6 text-center">
+      Sign In
+    </h2>
+
+    <!-- Sign In Form -->
+    <form id="signin-form" class="space-y-6">
+      <div>
+        <label for="signin-username" class="block mb-1 font-medium text-gray-700">Username</label>
+        <input
+          type="text"
+          id="signin-username"
+          name="username"
+          required
+          class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          placeholder="Enter your username"
+        />
+      </div>
+      <div>
+        <label for="signin-password" class="block mb-1 font-medium text-gray-700">Password</label>
+        <input
+          type="password"
+          id="signin-password"
+          name="password"
+          required
+          class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          placeholder="Enter your password"
+        />
+      </div>
+      <button
+        type="button"
+        onclick="redirectToOptions()"
+        class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl font-semibold transition"
+      >
+        Sign In
+      </button>
+      <p class="text-center text-gray-700">
+        Don't have an account?
+        <button
+          type="button"
+          id="show-signup"
+          class="text-blue-600 font-semibold hover:underline focus:outline-none"
+        >
+          Sign Up
+        </button>
+      </p>
+    </form>
+
+    <!-- Sign Up Form (hidden by default) -->
+    <form id="signup-form" class="space-y-6 hidden">
+      <div>
+        <label for="signup-username" class="block mb-1 font-medium text-gray-700">Username</label>
+        <input
+          type="text"
+          id="signup-username"
+          name="username"
+          required
+          class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          placeholder="Choose a username"
+        />
+      </div>
+      <div>
+        <label for="signup-email" class="block mb-1 font-medium text-gray-700">Email ID</label>
+        <input
+          type="email"
+          id="signup-email"
+          name="email"
+          required
+          class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          placeholder="Enter your email"
+        />
+      </div>
+      <div>
+        <label for="signup-password" class="block mb-1 font-medium text-gray-700">Password</label>
+        <input
+          type="password"
+          id="signup-password"
+          name="password"
+          required
+          class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          placeholder="Create a password"
+        />
+      </div>
+      <div>
+        <label for="signup-confirm-password" class="block mb-1 font-medium text-gray-700">Confirm Password</label>
+        <input
+          type="password"
+          id="signup-confirm-password"
+          name="confirm_password"
+          required
+          class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          placeholder="Confirm your password"
+        />
+      </div>
+      <div>
+        <label for="signup-phone" class="block mb-1 font-medium text-gray-700">Phone Number</label>
+        <input
+          type="tel"
+          id="signup-phone"
+          name="phone"
+          required
+          pattern="[0-9]{10}"
+          class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          placeholder="Enter 10-digit phone number"
+        />
+      </div>
+      <button
+        type="button"
+        onclick="redirectToOptions()"
+        class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl font-semibold transition"
+      >
+        Sign Up
+      </button>
+      <p class="text-center text-gray-700">
+        Already have an account?
+        <button
+          type="button"
+          id="show-signin"
+          class="text-blue-600 font-semibold hover:underline focus:outline-none"
+        >
+          Sign In
+        </button>
+      </p>
+    </form>
+  </div>
+
+  <!-- Script -->
+  <script>
+    const signinForm = document.getElementById('signin-form');
+    const signupForm = document.getElementById('signup-form');
+    const showSignupBtn = document.getElementById('show-signup');
+    const showSigninBtn = document.getElementById('show-signin');
+    const formHeading = document.getElementById('form-heading');
+
+    showSignupBtn.addEventListener('click', () => {
+      signinForm.classList.add('hidden');
+      signupForm.classList.remove('hidden');
+      formHeading.textContent = 'Sign Up';
+    });
+
+    showSigninBtn.addEventListener('click', () => {
+      signupForm.classList.add('hidden');
+      signinForm.classList.remove('hidden');
+      formHeading.textContent = 'Sign In';
+    });
+
+    function redirectToOptions() {
+      window.location.href = "options.html";
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laboratory Management Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background-image: url('h1.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+  </style>
+</head>
+<body class="bg-gray-100 bg-opacity-80 min-h-screen p-6 backdrop-blur-sm">
+  <div class="max-w-6xl mx-auto">
+    <h1 class="text-4xl font-bold mb-6 text-center text-black">Laboratory Management Dashboard</h1>
+
+    <!-- Summary Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+      <div class="bg-white/90 p-6 rounded-xl shadow-md text-center">
+        <h2 class="text-xl font-semibold">Total Tests Today</h2>
+        <p class="text-3xl font-bold text-blue-600 mt-2">85</p>
+      </div>
+      <div class="bg-white/90 p-6 rounded-xl shadow-md text-center">
+        <h2 class="text-xl font-semibold">Pending Samples</h2>
+        <p class="text-3xl font-bold text-yellow-500 mt-2">23</p>
+      </div>
+      <div class="bg-white/90 p-6 rounded-xl shadow-md text-center">
+        <h2 class="text-xl font-semibold">Completed Reports</h2>
+        <p class="text-3xl font-bold text-green-600 mt-2">62</p>
+      </div>
+    </div>
+
+    <!-- Test Requests Table -->
+    <div class="bg-white/90 p-6 rounded-xl shadow-md">
+      <h2 class="text-2xl font-bold mb-4">Recent Test Requests</h2>
+      <div class="overflow-x-auto">
+        <table class="min-w-full table-auto">
+          <thead>
+            <tr class="bg-gray-200 text-left">
+              <th class="p-2">Patient</th>
+              <th class="p-2">Test</th>
+              <th class="p-2">Status</th>
+              <th class="p-2">Sample Collected</th>
+              <th class="p-2">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-t">
+              <td class="p-2">Alex Volkov</td>
+              <td class="p-2">CBC</td>
+              <td class="p-2 text-yellow-600">Pending</td>
+              <td class="p-2">No</td>
+              <td class="p-2">
+                <button class="bg-blue-500 text-white px-3 py-1 rounded">Collect Sample</button>
+              </td>
+            </tr>
+            <tr class="border-t">
+              <td class="p-2">Christan Harper</td>
+              <td class="p-2">Blood Sugar</td>
+              <td class="p-2 text-green-600">Completed</td>
+              <td class="p-2">Yes</td>
+              <td class="p-2">
+                <button class="bg-green-500 text-white px-3 py-1 rounded">View Report</button>
+              </td>
+            </tr>
+            <tr class="border-t">
+              <td class="p-2">Ryhs Larsen</td>
+              <td class="p-2">Liver Function</td>
+              <td class="p-2 text-yellow-600">Pending</td>
+              <td class="p-2">No</td>
+              <td class="p-2">
+                <button class="bg-blue-500 text-white px-3 py-1 rounded">Collect Sample</button>
+              </td>
+            </tr>
+            <tr class="border-t">
+              <td class="p-2">Stella Alsonberg</td>
+              <td class="p-2">Urinalysis</td>
+              <td class="p-2 text-green-600">Completed</td>
+              <td class="p-2">Yes</td>
+              <td class="p-2">
+                <button class="bg-green-500 text-white px-3 py-1 rounded">View Report</button>
+              </td>
+            </tr>
+            <tr class="border-t">
+              <td class="p-2">Ava Chen</td>
+              <td class="p-2">Thyroid Panel</td>
+              <td class="p-2 text-yellow-600">Pending</td>
+              <td class="p-2">No</td>
+              <td class="p-2">
+                <button class="bg-blue-500 text-white px-3 py-1 rounded">Collect Sample</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
+
+
